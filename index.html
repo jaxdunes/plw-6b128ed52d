@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Punishment League Wrapped</title>
+<meta name="claude:search" content="A Spotify Wrapped style season recap for a 16-team ESPN fantasy football league. Scroll through full-screen color cards of stats, awards, roasts and a gallery of the weekly last-place punishment shots. Bold poster typography, a shot leaderboard, trade and draft verdicts, team-by-team report cards and the playoff picture.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: loud, cheeky end-of-year recap read on a phone in a group chat
+   IDEA: a Spotify Wrapped story, one full-bleed colour card per stat, swiped top to bottom
+   PICTURE: giant numbers and the real shot photos as the hero of the punishment cards
+   COLOUR and TYPE: magenta, cobalt, sun yellow, tangerine, plum fields; Big Shoulders Display 900 + DM Sans
+   LAYOUT: snap-scrolled cards, big number top, short line of commentary under it, rows and galleries inside */
+:root{color-scheme:light dark;--pink:#ff2d87;--blue:#2741ff;--sun:#ffd21f;--tang:#ff6a13;--plum:#2b0b3f;--ink:#111;--paper:#fff7ea}
+*{box-sizing:border-box;min-width:0}
+html{scroll-snap-type:y proximity;scroll-behavior:smooth}
+body{margin:0;background:var(--plum);color:#fff;font:17px/1.5 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+.c{min-height:100svh;scroll-snap-align:start;padding:clamp(28px,6vw,72px) max(6vw,18px);display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+.w{max-width:1100px;width:100%;margin:0 auto;position:relative;z-index:1}
+h1,h2,.big{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;line-height:.92;margin:0;text-wrap:balance}
+h2{font-size:clamp(40px,7.5vw,84px)}
+.big{font-size:clamp(96px,24vw,260px);letter-spacing:-.01em}
+.k{font-weight:800;font-size:15px;opacity:.85;margin:0 0 14px}
+.lede{font-size:clamp(18px,2.4vw,23px);max-width:40em;margin:18px 0 0}
+.note{font-size:14px;opacity:.8;margin-top:22px;max-width:46em}
+.pink{background:var(--pink)}.blue{background:var(--blue)}.sun{background:var(--sun);color:var(--ink)}.tang{background:var(--tang);color:var(--ink)}.plum{background:var(--plum)}.paper{background:var(--paper);color:var(--ink)}
+.blob{position:absolute;border-radius:50%;z-index:0;pointer-events:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.cover h1{font-size:clamp(64px,15vw,190px)}
+.cover .yr{display:inline-block;background:var(--sun);color:var(--ink);padding:.02em .18em;transform:rotate(-3deg);margin-top:.08em}
+.cover .b1{width:70vmax;height:70vmax;background:var(--pink);right:-30vmax;top:-25vmax}
+.cover .b2{width:40vmax;height:40vmax;background:var(--blue);left:-14vmax;bottom:-18vmax}
+.hint{margin-top:34px;font-weight:800;font-size:15px;display:flex;gap:10px;align-items:center}
+.hint span{display:inline-block;animation:bob 1.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(6px)}}
+</style>
+<section class="c plum cover" id="start">
+<div class="blob b1"></div><div class="blob b2"></div>
+<div class="w">
+<p class="k">The Punishment League, Season 10</p>
+<h1>Your season,<br>Wrapped<br><span class="yr">2026</span></h1>
+<p class="lede">Sixteen teams. Thirteen weeks. Fifteen shots on camera. Here is everything ESPN knows about you, and a few things it would rather forget.</p>
+<p class="hint"><span>↓</span> Scroll, or use the arrow keys</p>
+</div>
+</section>
+
+<section class="c blue">
+<div class="w">
+<p class="k">Together, this league scored</p>
+<div class="big">23,868</div>
+<p class="lede">points through Week 13. That is 114.8 a week per team on average. Anything under that and you were already sweating by Sunday night.</p>
+<p class="note">Highest single week: 178.0 by Goodell's Good Boys in Week 10. Lowest: 55.34 by Welcome to Taco Hell in Week 5, which is less than one Jahmyr Gibbs good game.</p>
+</div>
+</section>
+
+<style>
+.rows{display:grid;gap:10px;margin-top:28px}
+.r{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 3.4em;gap:12px;align-items:center;font-weight:600}
+.r .bar{height:34px;background:rgba(255,255,255,.18);border-radius:6px;position:relative}
+.r .bar i{position:absolute;inset:0 auto 0 0;background:#fff;border-radius:6px}
+.r b{font-family:"Big Shoulders Display";font-size:30px;text-align:right}
+.sun .r .bar{background:rgba(0,0,0,.12)}.sun .r .bar i{background:var(--ink)}
+@media(max-width:600px){.r{grid-template-columns:minmax(0,1fr) 3.8em}.r .bar{grid-column:1/-1;grid-row:2;height:18px}}
+</style>
+<section class="c pink">
+<div class="w">
+<p class="k">The shot leaderboard</p>
+<h2>15 shots. Two teams drank more than half of them.</h2>
+<div class="rows" id="shots"></div>
+<p class="note">Seven teams never finished last: Cooking up some McDubs, Drake British Baking Show, Corduroy Cowboys, Jaeckoby Jones, OR Thunderstruck, Chase Dreams and The Sixteen WHEELers. Both double-shot weeks landed on a team's third trip to the basement.</p>
+</div>
+</section>
+
+<style>
+.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px;margin-top:26px;scrollbar-width:thin}
+.card{flex:0 0 min(78vw,320px);scroll-snap-align:start;background:#fff;color:var(--ink);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.card .ph{display:flex;aspect-ratio:4/5;background:#222}
+.card .ph img{flex:1;width:0;height:100%;object-fit:cover}
+.card .ph img+img{border-left:3px solid #fff}
+.card .t{padding:14px 16px 16px}
+.card .wk{font-family:"Big Shoulders Display";font-weight:900;font-size:30px;line-height:1}
+.card .tn{font-weight:800;margin:4px 0 2px}
+.card p{margin:0;font-size:14px;line-height:1.4}
+.card .x2{display:inline-block;background:var(--pink);color:#fff;font-weight:800;font-size:12px;padding:2px 8px;border-radius:99px;margin-left:6px;vertical-align:middle}
+.nav{display:flex;gap:10px}
+.nav button{font:800 15px "DM Sans";min-width:44px;min-height:44px;border-radius:99px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer;padding:0 18px}
+.nav button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.ghead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+</style>
+<section class="c plum" id="gallery">
+<div class="w">
+<div class="ghead"><div><p class="k">The receipts</p><h2>Every shot, week by week</h2></div>
+<div class="nav"><button id="gp" aria-label="Previous shot">←</button><button id="gn" aria-label="Next shot">→</button></div></div>
+<div class="gal" id="gal"></div>
+<p class="note">Photos matched to the team ESPN has as that week's lowest scorer.</p>
+</div>
+</section>
+
+<style>
+.split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.split img{width:100%;border-radius:14px;display:block;transform:rotate(2deg);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+@media(max-width:700px){.split{grid-template-columns:1fr}}
+</style>
+<section class="c sun">
+<div class="w split">
+<div>
+<p class="k">Self-inflicted</p>
+<div class="big">10 of 13</div>
+<p class="lede">shots could have been dodged by setting the best possible lineup from the players already on your roster. The punishment was rarely the football. It was the manager.</p>
+<p class="note">Worst case: Pennsylvania Plantains in Week 13 benched Keenan Allen (22.9) to start Jalen Coker (2.0). Their best lineup scored 101.6, more than the 76.86 that finished second-lowest. Instead: 58.3 points and a double shot. Big Ditka Energy in Week 12 is a close second: 62.74 played, 104.04 possible.</p>
+</div>
+<img src="img/week13-2.jpg" alt="Week 13 double shot, round two" loading="lazy">
+</div>
+</section>
+
+<section class="c blue">
+<div class="w">
+<p class="k">Closest escape of the year</p>
+<div class="big">0.02</div>
+<p class="lede">points. That is how much Jaeckoby Jones (77.42) had on Pennsylvania Plantains (77.40) in Week 7. One extra yard, one fewer catch, and it is a different man holding the glass.</p>
+<p class="note">Honorable escapes: The Sixteen WHEELers by 1.02 in Week 2 (sorry, Goodell's Good Boys), Chase Dreams by 1.12 in Week 1, and BABA Booie by 1.76 in Week 10.</p>
+</div>
+</section>
+
+<section class="c tang">
+<div class="w">
+<p class="k">The Houdini award</p>
+<h2>The Sixteen WHEELers: worst team by all-play, zero shots</h2>
+<p class="lede">If every team played every other team every week, the WHEELers would be 74 and 121, dead last in the league. They still never finished at the bottom of a single week. They came second-lowest twice, by 1.02 and 2.52 points. Statistically bad, spiritually sober.</p>
+</div>
+</section>
+
+<style>
+.tr{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:18px;align-items:center;margin-top:28px}
+.side{background:rgba(255,255,255,.1);border-radius:14px;padding:18px}
+.side b{display:block;font-family:"Big Shoulders Display";font-size:30px;line-height:1}
+.side ul{margin:10px 0 0;padding-left:18px}
+.arrow{font-family:"Big Shoulders Display";font-size:48px;font-weight:900}
+@media(max-width:700px){.tr{grid-template-columns:1fr}.arrow{text-align:center;transform:rotate(90deg)}}
+</style>
+<section class="c plum">
+<div class="w">
+<p class="k">Trade of the year</p>
+<h2>The Baking Show sold the best player in the league</h2>
+<div class="tr">
+<div class="side"><b>Drake British Baking Show got</b><ul><li>Bucky Irving: 119.0 pts after the deal</li><li>Drake London: 70.1 pts after the deal</li></ul></div>
+<div class="arrow">⇄</div>
+<div class="side"><b>Drunk Floridamen got</b><ul><li>Jahmyr Gibbs: 181.9 pts after the deal</li><li>Including 48.2 in Week 12, the best single game of the season</li></ul></div>
+</div>
+<p class="note">Gibbs was the No. 2 overall pick and leads the league with 352.9 points. Floridamen were 2 and 5 before he arrived and closed on a four-game win streak. The Baking Show still went 9 and 4 after flipping half its roster in six trades, so maybe chaos is a strategy.</p>
+</div>
+</section>
+
+<style>
+.streak{display:flex;gap:6px;flex-wrap:wrap;margin-top:22px}
+.streak i{width:clamp(30px,5.4vw,52px);aspect-ratio:1;border-radius:8px;display:grid;place-items:center;font-style:normal;font-weight:800;font-family:"Big Shoulders Display";font-size:clamp(18px,3vw,26px)}
+.streak .W{background:#fff;color:var(--ink)}.streak .L{background:rgba(255,255,255,.15);color:#fff}
+.sun .streak .L{background:rgba(0,0,0,.12);color:var(--ink)}.sun .streak .W{background:var(--ink);color:#fff}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,64px);margin-top:10px}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+.two h3{font-family:"Big Shoulders Display";font-size:clamp(30px,4.6vw,46px);line-height:1;margin:0 0 6px}
+.two p{margin:12px 0 0}
+</style>
+<section class="c pink">
+<div class="w">
+<p class="k">Arcs</p>
+<div class="two">
+<div><h3>Cooking up some McDubs</h3><p>Started 0 and 3. Then won ten straight and grabbed the 1 seed. Also allowed the fewest points against in the league, so a little luck came along for the ride.</p><div class="streak" data-s="LLLWWWWWWWWWW"></div></div>
+<div><h3>Pennsylvania Plantains</h3><p>Opened 2 and 0. Then nine losses in a row, three last-place finishes and four shots. Left 531.3 points on the bench, the most in the league.</p><div class="streak" data-s="WWLLLLLLLLLWL"></div></div>
+</div>
+</div>
+</section>
+
+<style>
+.awards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:26px}
+.aw{background:rgba(0,0,0,.08);border-radius:14px;padding:18px 20px}
+.blue .aw,.plum .aw,.pink .aw{background:rgba(255,255,255,.12)}
+.aw .n{font-family:"Big Shoulders Display";font-weight:900;font-size:44px;line-height:1}
+.aw h4{margin:6px 0 4px;font-size:17px}
+.aw p{margin:0;font-size:15px}
+</style>
+<section class="c sun">
+<div class="w">
+<p class="k">Luck, measured</p>
+<h2>Your record is lying to you</h2>
+<div class="awards">
+<div class="aw"><div class="n">8–5</div><h4>Luckiest: OR Thunderstruck</h4><p>Their scores would go 85 and 110 against the whole league. Real record: winning, and a playoff seed.</p></div>
+<div class="aw"><div class="n">5–8</div><h4>Unluckiest: Team T</h4><p>A winning all-play record (100 and 95) and a 168.84 in Week 3, stuck with a losing record. Six straight losses from Week 7 to 12.</p></div>
+<div class="aw"><div class="n">1,651</div><h4>Most points against: The Sixteen WHEELers</h4><p>Their opponents averaged 127 a week. Nobody else faced a schedule that mean.</p></div>
+<div class="aw"><div class="n">70.64</div><h4>Ugliest win: BABA Booie</h4><p>Week 9, starting Carson Wentz at minus 2.76. Still beat Just Trying to Fin a Game, who scored 65.6 and took the shot.</p></div>
+</div>
+</div>
+</section>
+
+<section class="c blue">
+<div class="w">
+<p class="k">Draft day verdicts</p>
+<h2>Where the points actually came from</h2>
+<div class="awards">
+<div class="aw"><div class="n">264.0</div><h4>Steal of the draft: Chuba Hubbard</h4><p>Round 6, pick 81 by The Sixteen WHEELers. Scored like a first rounder.</p></div>
+<div class="aw"><div class="n">241.3</div><h4>Late round QB: C.J. Stroud</h4><p>Round 13, pick 202 by Just Trying to Fin a Game. Later traded to Chase Dreams.</p></div>
+<div class="aw"><div class="n">24.6</div><h4>Ouch: De'Von Achane</h4><p>Pick 10 overall, Just Trying to Fin a Game. Season total while on a league roster.</p></div>
+<div class="aw"><div class="n">23.8</div><h4>Also ouch: A.J. Brown</h4><p>Pick 17 overall, The Sixteen WHEELers. Traded to the Baking Show in Week 10.</p></div>
+</div>
+<p class="note">Point totals count only weeks the player was on a team in this league.</p>
+</div>
+</section>
+
+<section class="c tang">
+<div class="w">
+<p class="k">Benched, regretted</p>
+<div class="big">29.2</div>
+<p class="lede">points separated Tyler Allgeier on the Drunk Floridamen bench (36.1) from Ollie Gordon II in their lineup (6.9) in Week 8. The worst start-sit call of the year.</p>
+<div class="awards">
+<div class="aw"><div class="n">94.1%</div><h4>Best lineup setter: Goodell's Good Boys</h4><p>Captured more of their possible points than anyone. Only 105.6 left on the table all year.</p></div>
+<div class="aw"><div class="n">87.0%</div><h4>Worst: Plantains and Floridamen (tie)</h4><p>Each left over 213 points sitting on the bench. Not coincidentally, eight shots between them.</p></div>
+<div class="aw"><div class="n">25.0</div><h4>D/ST blunder: BABA Booie, Week 12</h4><p>Steelers D/ST scored 26 on the bench while Texans D/ST put up 1.</p></div>
+</div>
+</div>
+</section>
+
+<section class="c plum">
+<div class="w">
+<p class="k">Busiest in the front office</p>
+<div class="awards">
+<div class="aw"><div class="n">48</div><h4>Pickups: Sleeveless-J's Bar and Tavern</h4><p>Most adds in the league, plus the most trade offers sent (7).</p></div>
+<div class="aw"><div class="n">7</div><h4>Pickups: Drunk Floridamen</h4><p>Fewest adds in the league. The waiver wire is a lot of effort from the couch.</p></div>
+<div class="aw"><div class="n">6</div><h4>Trades: Drake British Baking Show</h4><p>Most trades by a wide margin. Somehow came out of it 9 and 4.</p></div>
+<div class="aw"><div class="n">49</div><h4>Trade offers declined</h4><p>Plus one veto. This league trusts nobody.</p></div>
+</div>
+</div>
+</section>
+
+
+<section class="c blue" id="chat">
+<div class="w">
+<p class="k">Meanwhile, in "Fantasy Football 2026"</p>
+<div class="big">2,636</div>
+<p class="lede">messages in the group chat since August 1, plus 2,573 reactions that stuck (after un-reacts). 1,392 of them were "Ha ha," so at least the losing was entertaining.</p>
+<p class="note">The busiest day of the year was August 13: 206 messages about rule votes, IR slots, kickers and how to pick the draft order. The league argued harder about the rules than it played most Sundays.</p>
+</div>
+</section>
+
+<section class="c pink">
+<div class="w">
+<p class="k">Group chat awards</p>
+<h2>Who ran the chat</h2>
+<div class="awards">
+<div class="aw"><div class="n">606</div><h4>Biggest yapper: Beau</h4><p>23% of every message in the chat. Second place, Jackson, had 368.</p></div>
+<div class="aw"><div class="n">262</div><h4>Funniest member: Beau</h4><p>Most "Ha ha" reactions received. Jackson (236) and Tyler (212) round out the podium.</p></div>
+<div class="aw"><div class="n">1.70</div><h4>Pound for pound: Timo</h4><p>Reactions per message, best of anyone with 40 or more messages. Says little, lands a lot.</p></div>
+<div class="aw"><div class="n">19.2</div><h4>The essayist: Tristan</h4><p>Words per message, nearly double the chat average of 11. Typed "trade" 27 times, then actually made six of them.</p></div>
+<div class="aw"><div class="n">740</div><h4>Reaction machine: Beau</h4><p>Most reactions handed out. Honorable mention to Sleeveless: 315 reactions given, 62 messages sent.</p></div>
+<div class="aw"><div class="n">13</div><h4>Night owl: Tyler</h4><p>Messages sent between midnight and 5am. Nobody else has more than five.</p></div>
+</div>
+</div>
+</section>
+
+<section class="c sun">
+<div class="w">
+<p class="k">Quiet confidence</p>
+<div class="big">7</div>
+<p class="lede">messages all season from Justin, the fewest in the chat. His team: 10 and 3, the 1 seed. Beau sent 606 and is clinging to the 7 seed. Draw your own conclusions.</p>
+</div>
+</section>
+
+<style>
+.hrs{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:3px;align-items:end;height:200px;margin-top:26px}
+.hrs i{display:block;background:var(--ink);border-radius:3px 3px 0 0;min-height:2px}
+.hrs i.pk{background:var(--pink)}
+.hx{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));font-size:12px;margin-top:6px}
+.hx span{text-align:center}
+.dw{display:grid;gap:8px;margin-top:28px}
+.dw .r{grid-template-columns:7em minmax(0,1fr) 3.4em}
+@media(max-width:600px){.hx span:nth-child(odd){visibility:hidden}.dw .r{grid-template-columns:minmax(0,1fr) 3.8em}}
+</style>
+<section class="c tang">
+<div class="w">
+<p class="k">When the chat comes alive</p>
+<h2>5pm on a Thursday</h2>
+<p class="lede">The chat peaks at 5pm Pacific, right when work ends and shot videos land. Thursday is the loudest day by far. Saturday is basically silent.</p>
+<div class="hrs" id="hrs" aria-label="Messages by hour of day"></div>
+<div class="hx" id="hx"></div>
+<div class="dw rows" id="dw"></div>
+</div>
+</section>
+
+<section class="c plum">
+<div class="w">
+<p class="k">Shot video turnaround</p>
+<h2>Paying up, fast and slow</h2>
+<p class="lede">Hours from the end of Monday Night Football to the shot video hitting the chat.</p>
+<div class="rows" id="spd"></div>
+<p class="note">Below zero means the video went out before the week was even over. Beau filmed his on Sunday night, before halftime of SNF, once he knew he was locked into last. Paul did the same in Week 13. The Week 3 video was posted by Rob on Alex's behalf. Most reacted shot of the year: Quentin's Thanksgiving edition, with 11.</p>
+</div>
+</section>
+
+<style>
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin-top:26px}
+.q{background:#fff;color:var(--ink);border-radius:14px;padding:20px 22px;display:flex;flex-direction:column;gap:10px}
+.q blockquote{margin:0;font-size:19px;line-height:1.35;font-weight:600}
+.q .by{font-size:14px;display:flex;justify-content:space-between;gap:10px}
+.q .by b{white-space:nowrap}
+</style>
+<section class="c blue">
+<div class="w">
+<p class="k">Hall of fame</p>
+<h2>The most reacted messages of the season</h2>
+<div class="quotes">
+<div class="q"><blockquote>"Happy thanksgiving everyone!" (with a shot video attached)</blockquote><div class="by"><span>Quentin, Nov 25</span><b>11 reactions</b></div></div>
+<div class="q"><blockquote>"Like this message if you're staying."</blockquote><div class="by"><span>Beau, Aug 10, the roll call</span><b>10 reactions</b></div></div>
+<div class="q"><blockquote>"It's not even halftime of SNF, my team is done for the week"</blockquote><div class="by"><span>Beau, Nov 29, with video</span><b>10 reactions</b></div></div>
+<div class="q"><blockquote>"Me when I beat out Beau for second least points"</blockquote><div class="by"><span>Tyler, Nov 29</span><b>8 reactions</b></div></div>
+<div class="q"><blockquote>"Not only did I earn a shot here..."</blockquote><div class="by"><span>Harry, Week 1. Final scores had him escaping by 1.12.</span><b>8 reactions</b></div></div>
+<div class="q"><blockquote>"Your child is the manifestation of an unbuttered blueberry bagel"</blockquote><div class="by"><span>Tristan, Nov 3</span><b>7 reactions</b></div></div>
+</div>
+</div>
+</section>
+
+
+<style>
+.box{width:100%;border-collapse:collapse;margin-top:24px;font-size:16px}
+.box th,.box td{padding:10px 8px;border-bottom:1px solid rgba(0,0,0,.18);text-align:left;vertical-align:top}
+.box th{font-size:13px}
+.box td:first-child{font-weight:800;white-space:nowrap}
+</style>
+<section class="c sun">
+<div class="w">
+<p class="k">The reaction box score</p>
+<h2>Who got the hearts, and who got the thumbs down</h2>
+<div class="scroll"><table class="box stack"><thead><tr><th>Reaction</th><th>Received most</th><th>Gave most</th><th>Best rate (per message)</th></tr></thead><tbody>
+<tr><td>Ha ha</td><td>Beau, 262</td><td>Beau, 354</td><td>Timo, 1.00</td></tr>
+<tr><td>Heart</td><td>Jackson, 47</td><td>Beau, 120</td><td>Paul, 0.38</td></tr>
+<tr><td>!!</td><td>Jackson, 119</td><td>Beau, 205</td><td>Rob, 0.62</td></tr>
+<tr><td>Thumbs down</td><td>Beau, 13</td><td>Harry, 18</td><td>Quentin, Rob and Booie, 0.03</td></tr>
+<tr><td>Custom emoji</td><td>Beau, 25</td><td>Beau, 29</td><td>Quentin, 0.07</td></tr>
+</tbody></table></div>
+<p class="note">Counts each person's final reaction on each message, so un-reacts and changed reactions don't double count. Rates only include people with 40 or more messages.</p>
+</div>
+</section>
+
+<section class="c pink">
+<div class="w split">
+<div>
+<p class="k">Biggest fan</p>
+<div class="big">144</div>
+<p class="lede">reactions from Beau on Jackson's messages. Jackson sent 69 back, so it's love, just lopsided. Beau to Tyler (123) and Beau to Harry (107) are next, so Beau is basically the chat's applause track.</p>
+</div>
+<div class="awards" style="margin-top:0">
+<div class="aw"><div class="n">😉 22</div><h4>The league's love language</h4><p>The winky face is the second most used custom reaction, behind 😂 (24). Jackson and Beau sent 8 each.</p></div>
+<div class="aw"><div class="n">😂 13</div><h4>Sleeveless, one-emoji man</h4><p>13 of his custom reactions were the same crying-laughing face.</p></div>
+<div class="aw"><div class="n">6 !!</div><h4>Most shocking message</h4><p>Rob, on learning Tyler had to drink 8 to 10 White Claws and eat Thai and Indian food during a wildfire.</p></div>
+</div>
+</div>
+</section>
+
+<style>
+.sig{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:14px;margin-top:26px}
+.sig div{background:rgba(255,255,255,.1);border-radius:14px;padding:16px 18px}
+.sig b{display:block;font-family:"Big Shoulders Display";font-size:28px;line-height:1;margin-bottom:10px}
+.sig span{display:inline-block;background:#fff;color:var(--ink);border-radius:99px;padding:3px 11px;margin:0 6px 6px 0;font-weight:700;font-size:14px}
+</style>
+<section class="c plum">
+<div class="w">
+<p class="k">Signature words</p>
+<h2>What everyone says more than everyone else</h2>
+<div class="sig" id="sig"></div>
+<p class="note">Words each person uses far more often than the rest of the chat (a log-odds comparison), for anyone with 20 or more messages. Most-said phrases across the whole chat: "toilet bowl," "big ditka," "draft order," "taco hell" and, unfortunately, "Bo Nix."</p>
+</div>
+</section>
+
+<section class="c blue">
+<div class="w">
+<p class="k">More superlatives</p>
+<h2>The rest of the ballot</h2>
+<div class="awards">
+<div class="aw"><div class="n">4,777</div><h4>Longest text: Tristan</h4><p>Characters in his August 12 "Way-Too-Early Predictions" post, which opened by reminding everyone that Austin is the defending champ. He also averages 115 characters per message.</p></div>
+<div class="aw"><div class="n">57</div><h4>Emoji overlord: Tristan</h4><p>Emoji typed into messages, more than the other 15 people combined (53).</p></div>
+<div class="aw"><div class="n">18</div><h4>LOL machine: Jackson</h4><p>Typed lol, lmao or haha more than anyone in the chat.</p></div>
+<div class="aw"><div class="n">99</div><h4>Most talked about: Tyler</h4><p>Messages from other people that mention him by name. Harry is next with 93.</p></div>
+<div class="aw"><div class="n">54</div><h4>Question master: Tyler</h4><p>Messages with a question in them, the most in the chat.</p></div>
+<div class="aw"><div class="n">33</div><h4>Early bird: Harry</h4><p>Messages sent between 5 and 7am Pacific. The chat's alarm clock.</p></div>
+<div class="aw"><div class="n">6</div><h4>Caps lock champion: Dan</h4><p>All-caps messages, including "SOMEONE CLAIMED TED HURST."</p></div>
+<div class="aw"><div class="n">78</div><h4>The swear jar</h4><p>Total swears this season. "Hell" leads with 22, and Tristan said 14 of them. By rate, Alex wins: 6 swears in his 22 messages.</p></div>
+</div>
+</div>
+</section>
+
+<section class="c tang">
+<div class="w">
+<p class="k">The media room</p>
+<h2>89 photos, 42 GIFs, 33 links</h2>
+<div class="awards">
+<div class="aw"><div class="n">28</div><h4>Photographer: Jackson</h4><p>Most photos posted. Beau is next with 12.</p></div>
+<div class="aw"><div class="n">12</div><h4>GIF lord: Tyler</h4><p>Most GIFs posted, ahead of Jackson's 8.</p></div>
+<div class="aw"><div class="n">13</div><h4>Links from X</h4><p>The most shared site. Instagram had 7. Beau shared the most links overall (9).</p></div>
+<div class="aw"><div class="n">10</div><h4>Most mentioned NFL team: the Jets</h4><p>Tyler is responsible for half of those. The Bears are next (7), mostly from Quentin.</p></div>
+</div>
+</div>
+</section>
+
+<style>
+.teams{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px;margin-top:24px}
+.tm{background:#fff;color:var(--ink);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.tm .hd{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.tm h4{margin:0;font-size:17px;line-height:1.2}
+.tm .rec{font-family:"Big Shoulders Display";font-weight:900;font-size:28px;white-space:nowrap}
+.tm .meta{font-size:13px;opacity:.75}
+.tm .sh{font-size:13px;font-weight:800}
+.tm p{margin:0;font-size:14.5px;line-height:1.4}
+.grp{font-family:"Big Shoulders Display";font-weight:900;font-size:30px;margin:34px 0 0}
+.you{outline:4px solid var(--sun)}
+</style>
+<section class="c pink" id="teams">
+<div class="w">
+<p class="k">Report cards</p>
+<h2>All 16 teams, through Week 13</h2>
+<div id="cards"></div>
+</div>
+</section>
+
+<style>
+.st{width:100%;border-collapse:collapse;margin-top:22px;font-size:16px}
+.st td,.st th{padding:9px 8px;border-bottom:1px solid rgba(0,0,0,.15);text-align:left}
+.st th{font-size:13px}
+.st .num{text-align:right;white-space:nowrap}
+.st tr.in td{font-weight:700}
+.st tr.cut td{border-bottom:3px solid var(--ink)}
+</style>
+<section class="c paper">
+<div class="w">
+<p class="k">One week left</p>
+<h2>The playoff picture</h2>
+<p class="lede">Seven teams get in. Week 14 decides the rest, and someone still takes one more shot before it is over.</p>
+<div class="scroll"><table class="st stack"><thead><tr><th>Seed</th><th>Team</th><th class="num">Record</th><th class="num">Points for</th><th class="num">Shots</th></tr></thead><tbody id="st"></tbody></table></div>
+</div>
+</section>
+
+<style>
+.outro h2{font-size:clamp(56px,12vw,150px)}
+.outro .b1{width:60vmax;height:60vmax;background:var(--tang);left:-20vmax;top:-30vmax}
+</style>
+<section class="c blue outro">
+<div class="blob b1"></div>
+<div class="w">
+<p class="k">See you in Season 11</p>
+<h2>Set your lineups.<br>Hydrate.</h2>
+<p class="lede">Stats from ESPN through Week 13 of the 2026 regular season, and from the group chat since August 1. Shot photos supplied by the league's finest.</p>
+<div class="nav" style="margin-top:28px"><button id="top">Back to the top</button></div>
+</div>
+</section>
+
+<script>
+{
+const shots=[
+ {w:1,t:"Drunk Floridamen",s:95.06,m:"Lost the basement race to Chase Dreams by 1.12.",img:["week1"]},
+ {w:2,t:"Goodell's Good Boys",s:89.8,m:"Missed escape by 1.02 points. The only shot of a 9 and 4 season.",img:["week2"]},
+ {w:3,t:"Drunk Floridamen",s:83.34,m:"Back again. Their best lineup would have scored 111.1. Video posted by Rob.",img:["week3"]},
+ {w:4,t:"Drunk Floridamen",s:96.78,m:"Third last-place finish in four weeks. Double shot.",img:["week4","week4-2"],x2:1},
+ {w:5,t:"Welcome to Taco Hell",s:55.34,m:"Lowest score of the entire season.",img:["week5"]},
+ {w:6,t:"Sleeveless-J's Bar and Tavern",s:63.9,m:"Started the best lineup possible. It was just that bad.",img:["week6"]},
+ {w:7,t:"Pennsylvania Plantains",s:77.4,m:"Lost the bottom spot by 0.02. Closest call of the year.",img:["week7"]},
+ {w:8,t:"BABA Booie",s:80.38,m:"Played a perfect lineup and still finished last.",img:["week8"]},
+ {w:9,t:"Just Trying to Fin a Game",s:65.6,m:"Lost to a team starting a QB at minus 2.76.",img:["week9"]},
+ {w:10,t:"Pennsylvania Plantains",s:79.16,m:"Left 18.6 points on the bench. Missed escape by 1.76.",img:["week10"]},
+ {w:11,t:"Team T",s:68.64,m:"Fifth straight loss. 13.92 points below anyone else.",img:["week11"]},
+ {w:12,t:"Big Ditka Energy",s:62.74,m:"Best lineup would have scored 104.04. Ouch.",img:["week12"]},
+ {w:13,t:"Pennsylvania Plantains",s:58.3,m:"Third time down there. Benched Keenan Allen's 22.9. Double shot.",img:["week13","week13-2"],x2:1}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const tally={};shots.forEach(s=>tally[s.t]=(tally[s.t]||0)+(s.x2?2:1));
+const tl=Object.entries(tally).sort((a,b)=>b[1]-a[1]);
+document.getElementById('shots').innerHTML=tl.map(([t,n])=>`<div class="r"><span>${esc(t)}</span><div class="bar"><i style="width:${n/4*100}%"></i></div><b>${n}</b></div>`).join('');
+document.getElementById('gal').innerHTML=shots.map(s=>`<article class="card"><div class="ph">${s.img.map((i,k)=>`<img src="img/${i}.jpg" alt="Week ${s.w} shot${k?' two':''}" loading="lazy">`).join('')}</div><div class="t"><div class="wk">Week ${s.w}${s.x2?'<span class="x2">2 shots</span>':''}</div><div class="tn">${esc(s.t)} · ${s.s.toFixed(2)}</div><p>${esc(s.m)}</p></div></article>`).join('');
+const g=document.getElementById('gal');const step=d=>{const c=g.querySelector('.card');g.scrollBy({left:d*(c.offsetWidth+16),behavior:'smooth'})};
+document.getElementById('gp').onclick=()=>step(-1);document.getElementById('gn').onclick=()=>step(1);
+document.querySelectorAll('.streak').forEach(el=>{el.innerHTML=[...el.dataset.s].map(c=>`<i class="${c}">${c}</i>`).join('')});
+
+const T=[
+ {seed:1,n:"Cooking up some McDubs",o:"Justin \"Boogie\"",r:"10–3",pf:1647.08,mvp:"James Cook III (221.1)",g:"c",x:"0 and 3, then ten straight wins. Never took a shot. The team to beat."},
+ {seed:2,n:"Goodell's Good Boys",o:"Jackson & Jax",r:"9–4",pf:1669.66,mvp:"D'Andre Swift (198.4)",g:"c",x:"Most points in the league, best lineup efficiency, season-high 178.0. One shot, by 1.02. Two trades, including Love and Pickens for Watson.",you:1},
+ {seed:3,n:"Drake British Baking Show",o:"Tristan",r:"9–4",pf:1618.56,mvp:"Jahmyr Gibbs (171.0, before trading him)",g:"c",x:"Six trades, traded away the league's top scorer, still 9 and 4. Closed with five straight wins."},
+ {seed:4,n:"Corduroy Cowboys",o:"Rob & Robert",r:"9–4",pf:1499.66,mvp:"Jaxon Smith-Njigba (295.2)",g:"c",x:"Won the three closest games involving them by 1.58, 0.98 and 2.30. Zero shots, zero trades, all vibes."},
+ {seed:5,n:"Jaeckoby Jones",o:"Dan",r:"8–5",pf:1535.2,mvp:"Kenneth Walker III (215.4)",g:"c",x:"Survived Week 7 by 0.02 points. The luckiest decimal in league history."},
+ {seed:6,n:"OR Thunderstruck",o:"Austin",r:"8–5",pf:1418,mvp:"Josh Allen (260.4)",g:"c",x:"Only four teams scored fewer points, and they still hold a playoff seed. The schedule loved them."},
+ {seed:7,n:"Big Ditka Energy",o:"Beau",r:"7–6",pf:1643.46,mvp:"Joe Burrow (281.6)",g:"c",x:"Seven straight wins, then three straight losses and a 62.74 shot in Week 12. Third-most points, hanging on."},
+ {seed:8,n:"Chase Dreams",o:"Harry",r:"6–7",pf:1454.72,mvp:"Tee Higgins (183.7)",g:"b",x:"0 and 5 start, then won six of seven. Escaped a shot by 1.12 in Week 1."},
+ {seed:9,n:"BABA Booie",o:"Booie",r:"6–7",pf:1434.94,mvp:"Ashton Jeanty (191.4)",g:"b",x:"Won with 70.64 and a negative QB. Lost the last four. One shot in a perfect lineup week."},
+ {seed:10,n:"Sleeveless-J's Bar and Tavern",o:"Sleeveless",r:"6–7",pf:1447.26,mvp:"Amon-Ra St. Brown (231.8)",g:"b",x:"48 pickups. 7 trade offers. 63.9 in Week 6 with nobody to blame but the roster."},
+ {seed:11,n:"Drunk Floridamen",o:"Alex",r:"6–7",pf:1431.4,mvp:"Jahmyr Gibbs (181.9)",g:"b",x:"Three shots in four weeks, then traded for Gibbs and won the last four. Redemption arc, in progress."},
+ {seed:12,n:"Team T",o:"Quentin",r:"5–8",pf:1527.4,mvp:"Christian McCaffrey (271.1)",g:"b",x:"Unluckiest team in the league. Scored 1,527 and has a 5 and 8 record to show for it."},
+ {seed:13,n:"The Sixteen WHEELers",o:"Tyler",r:"5–8",pf:1378.4,mvp:"Chuba Hubbard (264.0)",g:"b",x:"Worst all-play record, zero shots. Faced the meanest schedule. Drafted the steal of the year."},
+ {seed:14,n:"Welcome to Taco Hell",o:"Travis",r:"4–9",pf:1356.88,mvp:"Tyler Shough (163.4)",g:"b",x:"Owner of the season low, 55.34. Won the Olave trade, at least."},
+ {seed:15,n:"Pennsylvania Plantains",o:"Paul",r:"3–10",pf:1429.54,mvp:"Jonathan Taylor (205.5)",g:"b",x:"Four shots. Nine-game losing streak. Most points on the bench. A season best remembered on camera."},
+ {seed:16,n:"Just Trying to Fin a Game",o:"Timo",r:"3–10",pf:1376.08,mvp:"Jared Goff (202.8)",g:"b",x:"Drafted Achane at 10 for 24.6 points. Lost to a 70.64. The name was a prophecy."}
+];
+const chat={"Cooking up some McDubs": 7, "Goodell's Good Boys": 368, "Drake British Baking Show": 276, "Corduroy Cowboys": 107, "Jaeckoby Jones": 113, "OR Thunderstruck": 29, "Big Ditka Energy": 606, "Chase Dreams": 355, "BABA Booie": 75, "Sleeveless-J's Bar and Tavern": 62, "Drunk Floridamen": 22, "Team T": 105, "The Sixteen WHEELers": 356, "Welcome to Taco Hell": 33, "Pennsylvania Plantains": 78, "Just Trying to Fin a Game": 44};
+const groups=[["c","In the playoff spots"],["b","On the outside"]];
+document.getElementById('cards').innerHTML=groups.map(([k,l])=>`<div class="grp">${l}</div><div class="teams">${T.filter(t=>t.g===k).map(t=>`<div class="tm${t.you?' you':''}"><div class="hd"><h4>${esc(t.n)}</h4><span class="rec">${t.r}</span></div><div class="meta">Seed ${t.seed} · ${esc(t.o)} · ${t.pf.toFixed(1)} pts · ${chat[t.n]} chat msgs</div><div class="sh">Shots: ${tally[t.n]||0} · MVP: ${esc(t.mvp)}</div><p>${esc(t.x)}</p></div>`).join('')}</div>`).join('');
+document.getElementById('st').innerHTML=T.map(t=>`<tr class="${t.seed<=7?'in':''} ${t.seed===7?'cut':''}"><td>${t.seed}</td><td>${esc(t.n)}</td><td class="num">${t.r}</td><td class="num">${t.pf.toFixed(2)}</td><td class="num">${tally[t.n]||0}</td></tr>`).join('');
+
+const H=[0,1,4,11,16,35,83,188,157,200,228,103,132,139,109,135,182,351,181,208,96,55,4,18];
+const hm=Math.max(...H);
+document.getElementById('hrs').innerHTML=H.map((v,i)=>`<i class="${v===hm?'pk':''}" style="height:${v/hm*100}%" title="${i}:00, ${v} messages"></i>`).join('');
+document.getElementById('hx').innerHTML=H.map((_,i)=>`<span>${i%12||12}${i<12?'a':'p'}</span>`).join('');
+const DW=[["Thursday",746],["Monday",605],["Tuesday",382],["Wednesday",380],["Sunday",283],["Friday",192],["Saturday",48]];
+document.getElementById('dw').innerHTML=DW.map(([d,n])=>`<div class="r"><span>${d}</span><div class="bar"><i style="width:${n/746*100}%"></i></div><b>${n}</b></div>`).join('');
+const SP=[[12,"Beau",-25.2],[13,"Paul",-23.6],[8,"Booie",21.2],[10,"Paul",24.5],[3,"Alex",37.4],[4,"Alex",40.0],[11,"Quentin",43.5],[1,"Alex",64.6],[5,"Travis",65.7],[2,"Jackson",67.4],[7,"Paul",67.7],[6,"Sleeveless",68.0],[9,"Timo",68.2]];
+document.getElementById('spd').innerHTML=SP.map(([w,n,h])=>`<div class="r"><span>Week ${w}: ${n}</span><div class="bar"><i style="width:${Math.max(Math.abs(h)/70*100,3)}%;${h<0?'background:var(--sun)':''}"></i></div><b>${h<0?'−':''}${Math.abs(Math.round(h))}h</b></div>`).join('');
+
+
+const SIG=[["Jackson",["commissioner","lowest","sleepy","votes"]],["Beau",["booie","timo","harry","justin","draft"]],["Tristan",["wins","playoff","must","ditka"]],["Tyler",["maye","jets","wife","bench","baby"]],["Harry",["higgins","centers","dude","party"]],["Quentin",["bears","again","punishment"]],["Rob",["status","pick","tyler"]],["Austin",["beers","feel","year"]],["Sleeveless",["punishment","trade","tristan"]],["Timo",["motel"]]];
+document.getElementById('sig').innerHTML=SIG.map(([n,w])=>`<div><b>${n}</b>${w.map(x=>`<span>${x}</span>`).join('')}</div>`).join('');
+
+document.getElementById('top').onclick=()=>document.getElementById('start').scrollIntoView();
+const secs=[...document.querySelectorAll('section.c')];
+addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;
+ if(e.key==='ArrowRight'&&e.target.closest('#gallery')){step(1);return}
+ if(e.key==='ArrowLeft'&&e.target.closest('#gallery')){step(-1);return}
+ if(e.key!=='ArrowDown'&&e.key!=='ArrowUp'&&e.key!=='PageDown'&&e.key!=='PageUp')return;
+ e.preventDefault();const y=scrollY+4;let i=secs.findIndex(s=>s.offsetTop+s.offsetHeight>y);
+ const d=(e.key==='ArrowDown'||e.key==='PageDown')?1:-1;const cur=secs[i];
+ let n=d>0?i+1:(cur&&cur.offsetTop<scrollY-4?i:i-1);n=Math.max(0,Math.min(secs.length-1,n));secs[n].scrollIntoView()});
+}
+</script>
+</body>
+</html>
