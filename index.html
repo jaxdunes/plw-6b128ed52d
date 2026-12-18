@@ -299,7 +299,7 @@ h2{font-size:clamp(40px,7.5vw,84px)}
 <h2>Paying up, fast and slow</h2>
 <p class="lede">Hours from the end of Monday Night Football to the shot video hitting the chat.</p>
 <div class="rows" id="spd"></div>
-<p class="note">Below zero means the video went out before the week was even over. Beau filmed his on Sunday night, before halftime of SNF, once he knew he was locked into last. Paul did the same in Week 13. Rob posted Alex's videos in Weeks 3 and 14. The Week 3 one is the most reacted shot of the year, with 8 people chiming in. The rulebook deadline is Thursday kickoff, and nobody has missed it. Closest call: Sleeveless, posting 16 minutes before Thursday Night Football started in Week 6. Jackson (50 minutes) and Paul (32 minutes) also cut it close.</p>
+<p class="note">Below zero means the video went out before the week was even over. Beau filmed his on Sunday night, before halftime of SNF, once he knew he was locked into last. Paul did the same in Week 13. Rob posted Alex's Week 3 video, the most reacted shot of the year with 8 people chiming in. In Week 14 he went further and took all three drinks himself on his brother's behalf. The rulebook deadline is Thursday kickoff, and nobody has missed it. Closest call: Sleeveless, posting 16 minutes before Thursday Night Football started in Week 6. Jackson (50 minutes) and Paul (32 minutes) also cut it close.</p>
 </div>
 </section>
 
@@ -508,7 +508,7 @@ const shots=[
  {w:10,t:"Pennsylvania Plantains",s:79.16,m:"Left 18.6 points on the bench. Missed escape by 1.76.",img:["week10"]},
  {w:11,t:"Team T",s:68.64,m:"Fifth straight loss. 13.92 points below anyone else.",img:["week11"]},
  {w:12,t:"Big Ditka Energy",s:62.74,m:"Best lineup would have scored 104.04. Ouch.",img:["week12"]},
- {w:14,t:"Drunk Floridamen",s:82.94,m:"Fourth trip, three drinks. Benched Herbert's 32.58 and lost the basement race by 0.98.",img:["week14"],d:3},
+ {w:14,t:"Drunk Floridamen",s:82.94,m:"Fourth trip, three drinks, and brother Rob stepped in to take them for Alex. Benched Herbert's 32.58 and lost the basement race by 0.98.",img:["week14"],d:3},
  {w:13,t:"Pennsylvania Plantains",s:58.3,m:"Third time down there. Benched Keenan Allen's 22.9. Double shot.",img:["week13","week13-2"],d:2}
 ];
 shots.sort((a,b)=>a.w-b.w);
@@ -550,7 +550,7 @@ document.getElementById('hrs').innerHTML=H.map((v,i)=>`<i class="${v===hm?'pk':'
 document.getElementById('hx').innerHTML=H.map((_,i)=>`<span>${i%12||12}${i<12?'a':'p'}</span>`).join('');
 const DW=[["Thursday",754],["Monday",647],["Tuesday",435],["Wednesday",393],["Sunday",313],["Friday",192],["Saturday",48]];
 document.getElementById('dw').innerHTML=DW.map(([d,n])=>`<div class="r"><span>${d}</span><div class="bar"><i style="width:${n/754*100}%"></i></div><b>${n}</b></div>`).join('');
-const SP=[[12,"Beau",-26.2],[13,"Paul",-24.6],[8,"Booie",20.2],[10,"Paul",23.5],[3,"Alex",37.4],[4,"Alex",40.0],[11,"Quentin",42.5],[1,"Alex",64.6],[14,"Alex",65.9],[5,"Travis",65.7],[9,"Timo",67.2],[2,"Jackson",67.4],[7,"Paul",67.7],[6,"Sleeveless",68.0]];
+const SP=[[12,"Beau",-26.2],[13,"Paul",-24.6],[8,"Booie",20.2],[10,"Paul",23.5],[3,"Alex",37.4],[4,"Alex",40.0],[11,"Quentin",42.5],[1,"Alex",64.6],[14,"Rob for Alex",65.9],[5,"Travis",65.7],[9,"Timo",67.2],[2,"Jackson",67.4],[7,"Paul",67.7],[6,"Sleeveless",68.0]];
 document.getElementById('spd').innerHTML=SP.map(([w,n,h])=>`<div class="r"><span>Week ${w}: ${n}</span><div class="bar"><i style="width:${Math.max(Math.abs(h)/70*100,3)}%;${h<0?'background:var(--sun)':''}"></i></div><b>${h<0?'−':''}${Math.abs(Math.round(h))}h</b></div>`).join('');
 
 
